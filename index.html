@@ -1,1 +1,454 @@
-<h1>hiii</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Love & Laughs · funny romantic</title>
+  <!-- Font & icons (clean) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffe6f0 0%, #ffd9e8 40%, #fff0f5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* main card – mobile friendly, soft */
+    .love-card {
+      max-width: 400px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 48px 48px 40px 40px;
+      box-shadow: 0 30px 40px rgba(255, 80, 120, 0.2), 0 10px 20px rgba(0,0,0,0.05), inset 0 0 0 2px rgba(255,255,255,0.6);
+      overflow: hidden;
+      padding: 24px 20px 32px;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255,255,240,0.7);
+    }
+
+    /* emoji shower (tiny floating jokes) */
+    .floating-gags {
+      position: relative;
+      height: 70px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      pointer-events: none;
+    }
+
+    .gag-emoji {
+      font-size: 2rem;
+      display: inline-block;
+      animation: floatAround 3s infinite alternate ease-in-out;
+      opacity: 0.9;
+      filter: drop-shadow(0 6px 8px rgba(255, 100, 150, 0.3));
+    }
+
+    .gag-emoji:nth-child(1) { animation-delay: 0.2s; }
+    .gag-emoji:nth-child(2) { animation-delay: 0.7s; font-size: 2.4rem; }
+    .gag-emoji:nth-child(3) { animation-delay: 1.2s; }
+    .gag-emoji:nth-child(4) { animation-delay: 0.4s; font-size: 2.2rem; }
+    .gag-emoji:nth-child(5) { animation-delay: 1.6s; }
+
+    @keyframes floatAround {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-18px) rotate(6deg); }
+    }
+
+    /* silly pun zone */
+    .pun-bubble {
+      background: #fff0f2;
+      border-radius: 60px 60px 60px 12px;
+      padding: 18px 20px;
+      margin: 12px 0 18px;
+      border: 3px dashed #ffb6c1;
+      box-shadow: 0 8px 0 #ff9aae;
+      text-align: center;
+    }
+
+    .pun-text {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #b3405a;
+      line-height: 1.3;
+      letter-spacing: -0.5px;
+      word-break: break-word;
+    }
+
+    .pun-sub {
+      font-size: 1.1rem;
+      color: #a06b7a;
+      margin-top: 6px;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .heart-beat {
+      color: #ff4d6d;
+      animation: beat 1.2s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.2); }
+      40% { transform: scale(0.95); }
+    }
+
+    /* main image area – cute character */
+    .illustration {
+      display: flex;
+      justify-content: center;
+      margin: 10px 0 10px;
+      filter: drop-shadow(0 12px 15px #ffb7c5);
+    }
+
+    .illustration svg {
+      width: 180px;
+      height: auto;
+      max-width: 65%;
+    }
+
+    /* fun fact / joke toggle */
+    .joke-machine {
+      background: #ffeef2;
+      border-radius: 40px;
+      padding: 16px 18px;
+      margin: 18px 0 16px;
+      border: 2px solid white;
+      box-shadow: 0 4px 12px rgba(255, 140, 170, 0.3);
+    }
+
+    .joke-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #c1546c;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .joke-header i {
+      background: white;
+      border-radius: 50%;
+      padding: 8px;
+      font-size: 1rem;
+      box-shadow: 0 4px 0 #ffb8c6;
+    }
+
+    #jokeDisplay {
+      font-size: 1.25rem;
+      background: rgba(255,255,255,0.7);
+      padding: 16px 14px;
+      border-radius: 32px;
+      margin-bottom: 16px;
+      font-weight: 500;
+      color: #632c3a;
+      border: 2px solid white;
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      transition: 0.2s;
+      word-break: break-word;
+      box-shadow: inset 0 2px 8px #ffe3e9;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .love-btn {
+      background: white;
+      border: none;
+      border-radius: 60px;
+      padding: 12px 18px;
+      font-weight: 600;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #b3415e;
+      box-shadow: 0 5px 0 #ffb0c0, 0 8px 14px rgba(255, 120, 140, 0.2);
+      cursor: pointer;
+      transition: 0.1s linear;
+      border: 2px solid #ffeef2;
+      flex: 1 1 auto;
+    }
+
+    .love-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #ffa5b8, 0 8px 14px rgba(255, 120, 140, 0.15);
+    }
+
+    .love-btn i {
+      font-size: 1.2rem;
+    }
+
+    /* romantic footer + progress */
+    .footer-romance {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .flirty-meter {
+      background: #ffdae2;
+      border-radius: 60px;
+      width: 100%;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 3px solid white;
+    }
+
+    .meter-label {
+      font-size: 1.2rem;
+      white-space: nowrap;
+    }
+
+    .meter-bar {
+      height: 24px;
+      background: white;
+      border-radius: 60px;
+      flex-grow: 1;
+      overflow: hidden;
+      box-shadow: inset 0 2px 6px #e5b3c0;
+    }
+
+    .meter-fill {
+      width: 73%; /* always flirty */
+      height: 100%;
+      background: linear-gradient(90deg, #ff98af, #ff4d6d);
+      border-radius: 60px;
+      box-shadow: 0 0 12px #ff99aa;
+      transition: width 0.3s ease;
+    }
+
+    .signature {
+      font-size: 1rem;
+      color: #ab4e68;
+      background: #fff0f3;
+      padding: 10px 24px;
+      border-radius: 80px;
+      box-shadow: inset 0 0 0 2px white;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .signature span {
+      white-space: nowrap;
+    }
+
+    /* responsive micro touch */
+    @media (max-width: 360px) {
+      .pun-text { font-size: 1.4rem; }
+      .love-btn { font-size: 0.9rem; padding: 10px 12px; }
+      .joke-header { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="love-card">
+    <!-- floating funny + romantic emojis (jokes in the air) -->
+    <div class="floating-gags">
+      <span class="gag-emoji">🦊</span>
+      <span class="gag-emoji">😘</span>
+      <span class="gag-emoji">🥑</span>
+      <span class="gag-emoji">🍑</span>
+      <span class="gag-emoji">🤡</span>
+      <span class="gag-emoji">❤️</span>
+      <span class="gag-emoji">🧦</span>
+    </div>
+
+    <!-- pun bubble (dad-joke style but cute) -->
+    <div class="pun-bubble">
+      <div class="pun-text">
+        Are you a banana? 🍌
+      </div>
+      <div class="pun-sub">
+        <i class="fas fa-heart heart-beat"></i> cuz I find you a-peel-ing! <i class="fas fa-heart heart-beat"></i>
+      </div>
+    </div>
+
+    <!-- romantic yet goofy SVG illustration (custom style) -->
+    <div class="illustration">
+      <svg viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="60" r="34" fill="#FFD1DA" stroke="#FF88A5" stroke-width="4"/>
+        <circle cx="80" cy="50" r="5" fill="#563440"/>
+        <circle cx="120" cy="50" r="5" fill="#563440"/>
+        <path d="M90 75 Q100 95, 110 75" stroke="#B3415E" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- goofy hair -->
+        <path d="M70 35 L60 20 L75 28 L85 15 L95 30 L110 18 L120 32 L135 22 L125 40" stroke="#AC4A5E" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
+        <!-- hearts floating -->
+        <g class="heart-beat" transform="translate(150,30)">
+          <path d="M10 5 C5 -2, -5 5, 10 18 C25 5, 15 -2, 10 5" fill="#FF4D6D"/>
+        </g>
+        <g transform="translate(30,25) scale(0.6)">
+          <path d="M10 5 C5 -2, -5 5, 10 18 C25 5, 15 -2, 10 5" fill="#FFB3C6"/>
+        </g>
+        <!-- silly speech -->
+        <rect x="135" y="5" width="50" height="28" rx="14" fill="white" stroke="#FFB3C6" stroke-width="3"/>
+        <text x="146" y="25" font-size="14" fill="#B3415E" font-weight="bold">;P</text>
+      </svg>
+    </div>
+
+    <!-- Joke machine - with funny+romantic one-liners (jQuery) -->
+    <div class="joke-machine">
+      <div class="joke-header">
+        <i class="fas fa-lg fa-face-smile-wink"></i> 
+        <span>pick-up line generator (smooth? not really)</span>
+        <i class="fas fa-lg fa-heart" style="color: #ff87a2;"></i>
+      </div>
+      <div id="jokeDisplay">
+        "I must be a snowflake, because I've fallen for you. ❄️😍"
+      </div>
+      <div class="button-group">
+        <button class="love-btn" id="newJokeBtn"><i class="fas fa-rotate-right"></i> New joke</button>
+        <button class="love-btn" id="surpriseBtn"><i class="fas fa-face-kiss-wink-heart"></i> Surprise!</button>
+      </div>
+    </div>
+
+    <!-- romantic + funny footer with interactive meter and signature -->
+    <div class="footer-romance">
+      <div class="flirty-meter">
+        <span class="meter-label">💘 flirty level</span>
+        <div class="meter-bar">
+          <div class="meter-fill" id="flirtyFill" style="width: 73%;"></div>
+        </div>
+        <span class="meter-label" id="flirtyPercent">73%</span>
+      </div>
+
+      <div class="signature">
+        <span><i class="fa-regular fa-face-smile"></i> made with weird love</span>
+        <span><i class="fa-regular fa-heart"></i> you + me = lol</span>
+      </div>
+      <div style="font-size: 1.2rem; margin-top: 5px;">
+        <i class="fas fa-hand-peace" style="color:#b3415e;"></i> 
+        <i class="fas fa-egg-fried"></i> (funny egg)
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery & logic -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script>
+    $(document).ready(function(){
+      // ----- funny & romantic joke pool -----
+      const jokes = [
+        "Do you have a Band-Aid? Because I just scraped my knee falling for you. 🩹❤️",
+        "Are you a magician? Because whenever I look at you, everyone else disappears. 🎩✨",
+        "I'm not a photographer, but I can definitely picture us together. 📸😉",
+        "If you were a vegetable, you'd be a 'cute-cumber'. 🥒😄",
+        "Are you made of copper and tellurium? Because you're Cu-Te. ⚗️💘",
+        "Your hand looks heavy — can I hold it for you? 🖐️😌",
+        "Is your name Wi-Fi? Because I'm feeling a connection. 📶💕",
+        "I must be a snowflake, because I've fallen for you. ❄️😍",
+        "If you were a fruit, you’d be a fine-apple. 🍍😏",
+        "Do you like science? Because I’ve got my ion you. ⚛️🔥",
+        "Are you a parking ticket? ‘Cause you’ve got FINE written all over you. 🎫😎",
+        "Kiss me if I’m wrong, but dinosaurs still exist, right? 😘🦖"
+      ];
+
+      // surprise (extra silly) pool
+      const surpriseJokes = [
+        "Roses are red, violets are blue, I'm terrible at poems, wanna grab a taco? 🌮",
+        "I love you like a fat kid loves cake... but with less crumbs. 🍰",
+        "Are you a toaster? Because I'd love to take a bath with you. 🔥 (too far? maybe)",
+        "I’d say 'God bless you' but it looks like he already did 😇😅",
+        "If you were a chicken, you'd be impeccable. 🐔💋",
+        "Let's commit the perfect crime: I'll steal your heart, you steal my hoodie. 🧥🖤",
+        "You're so sweet, you'll make my dentist rich. 🦷💰"
+      ];
+
+      function setRandomJoke(baseList) {
+        let randomIndex = Math.floor(Math.random() * baseList.length);
+        let chosen = baseList[randomIndex];
+        $('#jokeDisplay').fadeOut(150, function() {
+          $(this).text('“' + chosen + '”').fadeIn(200);
+        });
+        // also wiggle the heart-meter a little (fun interaction)
+        let currentWidth = parseFloat($('#flirtyFill').width());
+        let parentWidth = $('.meter-bar').width();
+        let fakePercent = (currentWidth / parentWidth * 100).toFixed(0);
+        // wiggle +- 2% for fun (but keep within 50-90)
+        let newPercent = Math.min(90, Math.max(55, parseInt(fakePercent) + (Math.random()*6 - 3)));
+        $('#flirtyFill').css('width', newPercent + '%');
+        $('#flirtyPercent').text(newPercent + '%');
+      }
+
+      // new joke button
+      $('#newJokeBtn').on('click', function(){
+        setRandomJoke(jokes);
+      });
+
+      // surprise button (mix of both lists, but extra funny)
+      $('#surpriseBtn').on('click', function(){
+        let mixed = jokes.concat(surpriseJokes);
+        // shuffle a bit
+        let shuffled = mixed.sort(() => Math.random() - 0.5);
+        setRandomJoke(shuffled);
+        // bonus funny face animation on button
+        $(this).find('i').addClass('heart-beat');
+        setTimeout(() => $(this).find('i').removeClass('heart-beat'), 400);
+      });
+
+      // initial flirty meter random but romantic (first time)
+      $('#flirtyFill').css('width', '73%'); // just for fun
+
+      // additional funny interaction: click on pun-bubble changes pun subline?
+      $('.pun-bubble').on('click', function(){
+        let newPuns = [
+          '"Are you a beaver? cuz da-am!"',
+          '"Do you believe in love at first sight, or should I walk by again? 🚶‍♂️"',
+          '"Are you a campfire? because you’re hot and I want s’more."',
+          '"Your eyes are like blue oceans, and I’m lost at sea."',
+          '"If beauty were time, you’d be eternity."'
+        ];
+        let newSub = $('<span>').addClass('pun-sub').html('<i class="fas fa-heart heart-beat"></i> ' + newPuns[Math.floor(Math.random()*newPuns.length)] + ' <i class="fas fa-heart heart-beat"></i>');
+        $('.pun-sub').fadeOut(150, function(){
+          $(this).replaceWith(newSub);
+          newSub.hide().fadeIn(200);
+        });
+      });
+
+      // on page load: show one random joke from jokes (to avoid static)
+      setRandomJoke(jokes);
+
+      // extra love: double-click on heart emoji makes meter jump
+      $('.gag-emoji').on('dblclick', function(e){
+        e.stopPropagation();
+        let randomFill = Math.floor(Math.random() * 31) + 60; // 60-90%
+        $('#flirtyFill').css('width', randomFill + '%');
+        $('#flirtyPercent').text(randomFill + '%');
+        alert('😏 flirty level updated (secret double-emoji gag)');
+      });
+    });
+  </script>
+</body>
+</html>
